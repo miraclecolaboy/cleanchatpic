@@ -1,0 +1,19 @@
+name: Run Supabase Edge Function Every Hour
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+jobs:
+  call-cleanchat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Supabase Edge Function cleanchat
+        run: |
+          RESPONSE=$(curl -s -w "\nHTTP_CODE:%{http_code}" \
+            -X POST "https://fjjbodkvytpekzzxerzr.supabase.co/functions/v1/cleanchat" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"from":"github-actions"}')
+          echo "$RESPONSE"
